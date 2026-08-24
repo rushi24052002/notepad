@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untitled - Notepad</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NOTEPAD APPLICATION MAIN CONTAINER ==================== -->
+  <div id="notepad-app" class="notepad-container active">
+    
+    <!-- Top Menu Bar -->
+    <nav class="notepad-menu-bar">
+      <div class="menu-item-wrapper">
+        <span class="menu-title">File</span>
+        <div class="menu-dropdown">
+          <div class="menu-option" id="menu-file-new">New<span class="shortcut">Ctrl+N</span></div>
+          <div class="menu-option" id="menu-file-open">Open...<span class="shortcut">Ctrl+O</span></div>
+          <div class="menu-option" id="menu-file-save">Save<span class="shortcut">Ctrl+S</span></div>
+          <div class="menu-option" id="menu-file-import">Import File...<span class="shortcut">Ctrl+I</span></div>
+          <hr>
+          <div class="menu-option" id="menu-file-exit">Exit<span class="shortcut">Esc</span></div>
+        </div>
+      </div>
+      
+      <div class="menu-item-wrapper">
+        <span class="menu-title">Edit</span>
+        <div class="menu-dropdown">
+          <div class="menu-option disabled">Undo<span class="shortcut">Ctrl+Z</span></div>
+          <hr>
+          <div class="menu-option disabled">Cut<span class="shortcut">Ctrl+X</span></div>
+          <div class="menu-option disabled">Copy<span class="shortcut">Ctrl+C</span></div>
+          <div class="menu-option disabled">Paste<span class="shortcut">Ctrl+V</span></div>
+          <hr>
+          <div class="menu-option" id="menu-edit-clear">Clear Chat History</div>
+        </div>
+      </div>
+
+      <div class="menu-item-wrapper">
+        <span class="menu-title">Format</span>
+        <div class="menu-dropdown">
+          <div class="menu-option checkable checked" id="menu-format-wordwrap">Word Wrap</div>
+          <hr>
+          <div class="menu-option checkable checked" id="menu-format-e2ee">Encrypt Session (E2EE)</div>
+          <hr>
+          <div class="menu-option parent">
+            Self-Destruct
+            <span class="arrow">▶</span>
+            <div class="menu-sub-dropdown">
+              <div class="menu-option checkable checked" id="sd-off">Off</div>
+              <div class="menu-option checkable" id="sd-5">5 seconds</div>
+              <div class="menu-option checkable" id="sd-30">30 seconds</div>
+              <div class="menu-option checkable" id="sd-60">1 minute</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item-wrapper">
+        <span class="menu-title">View</span>
+        <div class="menu-dropdown">
+          <div class="menu-option checkable checked" id="menu-view-sound">Sound Notifications</div>
+          <div class="menu-option checkable" id="menu-view-desktop">Desktop Notifications</div>
+        </div>
+      </div>
+
+      <div class="menu-item-wrapper">
+        <span class="menu-title">Help</span>
+        <div class="menu-dropdown">
+          <div class="menu-option" id="menu-help-about">About Notepad</div>
+        </div>
+      </div>
+      
+      <!-- Secret Connection Indicator (Masked as active editing indicator) -->
+      <div class="secure-editing-status" id="connection-status-dot" title="Secure Encryption Status">
+        <span class="status-indicator-dot red"></span>
+        <span class="status-indicator-label">Local File Mode</span>
+      </div>
+    </nav>
+
+    <!-- Main Text Editor Document Area -->
+    <main class="notepad-editor-area">
+      <!-- Hidden file input for share menu -->
+      <input type="file" id="file-uploader" style="display: none;">
+      <!-- Single main text element for typing/rendering notes -->
+      <textarea id="notepad-textarea" autocomplete="off" spellcheck="false" placeholder="Use File -> Open... to load secure session key ring."></textarea>
+    </main>
+
+    <!-- Status Bar (Windows retro style) -->
+    <footer class="notepad-statusbar">
+      <div class="status-section left-msg" id="status-left-message">Ready</div>
+      <div class="status-section right-pos" id="status-cursor-pos">Ln 1, Col 1</div>
+      <div class="status-section right-encoding">Windows (CRLF)</div>
+      <div class="status-section right-charset">UTF-8</div>
+    </footer>
+  </div>
+
+  <!-- ==================== DECOY SCREEN (LICENSING TEXT) ==================== -->
+  <div id="decoy-notepad-app" class="notepad-container">
+    <nav class="notepad-menu-bar">
+      <div class="menu-item-wrapper"><span class="menu-title">File</span></div>
+      <div class="menu-item-wrapper"><span class="menu-title">Edit</span></div>
+      <div class="menu-item-wrapper"><span class="menu-title">Format</span></div>
+      <div class="menu-item-wrapper"><span class="menu-title">Help</span></div>
+    </nav>
+    <main class="notepad-editor-area">
+      <textarea id="decoy-textarea" readonly spellcheck="false">
+MICROSOFT SOFTWARE LICENSE TERMS
+MICROSOFT WINDOWS OPERATING SYSTEM (DESKTOP EDITION)
+
+These license terms are an agreement between Microsoft Corporation (or based on where you live, one of its affiliates) and you. Please read them. They apply to the software named above, which includes the media on which you received it, if any. The terms also apply to any Microsoft services or updates for the software, unless other terms accompany those items.
+
+BY USING THE SOFTWARE, YOU ACCEPT THESE TERMS. IF YOU DO NOT ACCEPT THEM, DO NOT USE THE SOFTWARE. INSTEAD, RETURN IT TO THE RETAILER FOR A REFUND OR CREDIT.
+
+1. OVERVIEW.
+   a. Software. The software includes desktop operating system software, applications, and web services.
+   b. License. The software is licensed, not sold. Under this agreement, we grant you the right to install and run one instance of the software on your device (the licensed device) for use by one person at a time, so long as you comply with all the terms of this agreement.
+
+2. INSTALLATION AND USE RIGHTS.
+   a. Device. In this agreement, "device" means a hardware system (whether physical or virtual) with an internal storage device capable of running the software. A hardware partition or blade is considered to be a device.
+   b. Multiple instances. You may install one copy of the software on the licensed device. You may run that instance in a physical operating system environment or a virtual hardware system.
+
+3. RESTRICTIONS.
+   The manufacturer or installer and Microsoft reserve all rights (such as rights under intellectual property laws) not expressly granted in this agreement. For example, you may not:
+   - work around any technical limitations in the software;
+   - reverse engineer, decompile or disassemble the software;
+   - publish, copy, rent, lease, or lend the software.
+
+To restore your editor workspace telemetry logs, select Help -> About Notepad.
+      </textarea>
+    </main>
+    <footer class="notepad-statusbar">
+      <div class="status-section left-msg">LICENSE.txt</div>
+      <div class="status-section right-pos">Ln 14, Col 72</div>
+      <div class="status-section right-encoding">Windows (CRLF)</div>
+      <div class="status-section right-charset">UTF-8</div>
+    </footer>
+  </div>
+
+  <!-- ==================== LOBBY MODAL (WINDOWS FILE OPEN DIALOG DIALECT) ==================== -->
+  <div id="open-file-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">Open</span>
+        <button class="modal-close-btn" id="modal-close-x">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Windows Navigation Layout -->
+        <div class="modal-nav-row">
+          <span class="nav-label">Look in:</span>
+          <div class="look-in-select">
+            <span class="folder-icon-small"></span>
+            <span class="current-folder-name">Secure Tunnels (C:)</span>
+          </div>
+          <div class="nav-actions">
+            <button class="nav-btn-icon back" title="Back"></button>
+            <button class="nav-btn-icon up" title="Up One Level"></button>
+            <button class="nav-btn-icon newfolder" title="Create New Folder"></button>
+            <button class="nav-btn-icon listview" title="List View"></button>
+          </div>
+        </div>
+
+        <!-- Files List area (Disguised list of keys/systems) -->
+        <div class="files-view-container">
+          <div class="file-grid-item">
+            <span class="file-icon-doc"></span>
+            <span class="file-grid-name">default_key.pem</span>
+          </div>
+          <div class="file-grid-item">
+            <span class="file-icon-doc"></span>
+            <span class="file-grid-name">ssh_tunnel.conf</span>
+          </div>
+          <div class="file-grid-item">
+            <span class="file-icon-doc"></span>
+            <span class="file-grid-name">session_telemetry.log</span>
+          </div>
+          <div class="file-grid-item">
+            <span class="file-icon-folder"></span>
+            <span class="file-grid-name">Archived Channels</span>
+          </div>
+        </div>
+
+        <!-- Form Fields (Standard dialog fields but mapped to E2EE arguments) -->
+        <div class="modal-form-area">
+          <div class="dialog-field-row">
+            <label for="modal-room-id" class="dialog-label">File name:</label>
+            <input type="text" id="modal-room-id" class="dialog-input" placeholder="e.g. sector-7" autocomplete="off" required>
+            <button type="button" class="dialog-btn" id="modal-btn-open">Open</button>
+          </div>
+          
+          <div class="dialog-field-row">
+            <label for="modal-server-ip" class="dialog-label">Files of type:</label>
+            <input type="text" id="modal-server-ip" class="dialog-input" placeholder="e.g. localhost:3000" autocomplete="off" required>
+            <button type="button" class="dialog-btn" id="modal-btn-cancel">Cancel</button>
+          </div>
+
+          <div class="dialog-field-row">
+            <label for="modal-passphrase" class="dialog-label">Security Key:</label>
+            <input type="password" id="modal-passphrase" class="dialog-input" placeholder="Enter key password..." autocomplete="off" required>
+          </div>
+
+          <div class="dialog-field-row">
+            <label for="modal-nickname" class="dialog-label">Encoding (Alias):</label>
+            <input type="text" id="modal-nickname" class="dialog-input" placeholder="e.g. dev_alpha" autocomplete="off" required>
+          </div>
+        </div>
+
+        <div id="modal-status-text" class="modal-status"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT NOTEPAD DIALOG MODAL ==================== -->
+  <div id="about-modal" class="modal-overlay">
+    <div class="modal-box about-box">
+      <div class="modal-header">
+        <span class="modal-title">About Notepad</span>
+        <button class="modal-close-btn" id="about-close-x">✕</button>
+      </div>
+      <div class="modal-body about-body">
+        <div class="about-icon"></div>
+        <div class="about-text">
+          <h2>Microsoft® Windows Notepad</h2>
+          <p>Version 2026 (OS Build 19045.secure-relay)</p>
+          <p>© Microsoft Corporation. All rights reserved.</p>
+          <hr>
+          <p>This software is protected by client-side E2EE cryptography algorithms.</p>
+          <p>Derived key mechanism: PBKDF2 (SHA-256) | Cipher: AES-GCM (256-bit).</p>
+          <p class="about-decoy-trigger">Double click this window to restore EULA/Decoy mode.</p>
+          <button class="dialog-btn" id="about-btn-ok">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
